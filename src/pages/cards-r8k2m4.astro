@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site';
+import { CARDS } from '../data/cards';
 
 // Hidden page: not linked from the site, noindex, and excluded from the sitemap (see astro.config.mjs).
 const phone = `0${SITE.whatsapp.slice(3, 5)}-${SITE.whatsapp.slice(5, 8)}-${SITE.whatsapp.slice(8)}`;
@@ -10,34 +11,13 @@ const wa = (topic: string) =>
 const mail = (topic: string) =>
   `mailto:${SITE.email}?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(`${SITE.greeting}, ${topic}.\n`)}`;
 
-const cards = [
-  {
-    src: '/images/cards/card-1-leaving.webp',
-    alt: '"אני כבר יוצאת", אמרתם, והתכוונתם לכל מילה',
-    topic: 'לפגישת היכרות',
-  },
-  {
-    src: '/images/cards/card-2-calendar.webp',
-    alt: 'הפגישה הייתה ביומן, וגם התזכורת קפצה',
-    topic: 'לפגישת היכרות',
-  },
-  {
-    src: '/images/cards/card-3-morning.webp',
-    alt: '7:40 בבוקר, ואתם צועקים "נעליים!" בפעם הרביעית',
-    topic: 'לגבי טיפול Cog-Fun למבוגרים',
-  },
-  {
-    src: '/images/cards/card-4-email.webp',
-    alt: 'המייל לרואה החשבון מחכה מיום שלישי',
-    topic: 'לפגישת היכרות',
-  },
-].map((c) => ({ ...c, wa: wa(c.topic), mail: mail(c.topic) }));
+const cards = CARDS.map((c) => ({ ...c, wa: wa(c.topic), mail: mail(c.topic), share: `${Astro.site}c/${c.id}/` }));
 ---
 <Base title="כרטיסי פרסום" description="כרטיסי פרסום ופרטי קשר" noindex>
   <section class="section">
     <div class="container">
       <h1 class="cd-title">כרטיסי פרסום</h1>
-      <p class="cd-lead">לחיצה על תמונה פותחת אותה בגדול, עם כל פרטי הקשר.</p>
+      <p class="cd-lead">לחיצה על תמונה פותחת אותה בגדול, עם פרטי הקשר וקישור לשיתוף.</p>
 
       <ul class="cd-grid">
         {cards.map((c, i) => (
@@ -74,6 +54,7 @@ const cards = [
       <p class="cd-actions">
         <a id="cd-wa" class="btn" href="#">שליחת הודעה בווטסאפ</a>
         <a id="cd-mail" class="btn btn-outline" href="#">שליחת מייל</a>
+        <button id="cd-copy" type="button" class="btn btn-outline">העתקת קישור לשיתוף</button>
         <a id="cd-dl" class="btn btn-outline" href="#" download>הורדת התמונה</a>
       </p>
     </div>
@@ -82,6 +63,8 @@ const cards = [
   <script define:vars={{ cards }}>
     const dialog = document.getElementById('cd-dialog');
     const big = document.getElementById('cd-big');
+    const copyBtn = document.getElementById('cd-copy');
+    let current = null;
     const open = (i) => {
       const c = cards[i];
       big.src = c.src;
@@ -91,11 +74,17 @@ const cards = [
       const dl = document.getElementById('cd-dl');
       dl.href = c.src;
       dl.setAttribute('download', c.src.split('/').pop());
+      current = c;
+      copyBtn.textContent = 'העתקת קישור לשיתוף';
       dialog.showModal();
     };
     document.querySelectorAll('.cd-thumb').forEach((b) =>
       b.addEventListener('click', () => open(Number(b.dataset.index)))
     );
+    copyBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(current.share); copyBtn.textContent = 'הקישור הועתק ✓'; }
+      catch { copyBtn.textContent = current.share; }
+    });
     // click on the backdrop closes the dialog
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
   </script>
@@ -124,7 +113,7 @@ const cards = [
   .cd-big { display: block; width: 100%; height: auto; align-self: start; }
   .cd-panel { padding: 40px 28px 28px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
   .cd-actions { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 0; }
-  .cd-actions .btn { text-align: center; }
+  .cd-actions .btn { text-align: center; font: inherit; font-weight: 600; cursor: pointer; }
   .cd-close { position: absolute; top: 8px; inset-inline-start: 12px; z-index: 1; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .9); font-size: 1.8rem; line-height: 1; cursor: pointer; box-shadow: 0 1px 6px rgba(0, 0, 0, .2); }
   .cd-close:hover, .cd-close:focus-visible { background: var(--accent); color: #fff; }
 
