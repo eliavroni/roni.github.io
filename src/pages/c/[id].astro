@@ -14,9 +14,10 @@ const wa = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
 const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(card.topic)}&body=${encodeURIComponent(message)}`;
 ---
 <Base
-  title="לתיאום שיחת היכרות"
-  description="רוני אליאב, מרפאה בעיסוק. ריפוי בעיסוק קוגניטיבי-תפקודי, טיפול Cog-Fun למבוגרים עם אבחנה של ADHD, בזום. אפשר לכתוב לי בווטסאפ או במייל."
-  image={card.src}
+  description=""
+  image={`/images/cards/og-${card.id}.jpg`}
+  imageWidth={1200}
+  imageHeight={630}
   noindex
 >
   <section class="section">

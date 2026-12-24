@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { SITE } from '../data/site';
 
-const { title, description = SITE.description, noindex = false, image } = Astro.props;
+const { title, description = SITE.description, noindex = false, image, imageWidth = 1024, imageHeight = 1024 } = Astro.props;
 const imageUrl = image ? new URL(image, Astro.site).toString() : undefined;
 const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | ${SITE.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -23,19 +23,19 @@ const personLd = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
-    <meta name="description" content={description} />
+    {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex,nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    {description && <meta property="og:description" content={description} />}
     <meta property="og:locale" content="he_IL" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     {imageUrl && <meta property="og:image" content={imageUrl} />}
-    {imageUrl && <meta property="og:image:width" content="1024" />}
-    {imageUrl && <meta property="og:image:height" content="1024" />}
+    {imageUrl && <meta property="og:image:width" content={String(imageWidth)} />}
+    {imageUrl && <meta property="og:image:height" content={String(imageHeight)} />}
     <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
     {imageUrl && <meta name="twitter:image" content={imageUrl} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
