@@ -6,12 +6,13 @@ import { CARDS } from '../../data/cards';
 export function getStaticPaths() {
   const text = 'רוני אליאב, מרפאה בעיסוק. כתבו לי בווטסאפ או במייל.';
   const pages = CARDS.map((card) => ({ params: { id: card.id }, props: { card, description: text, previewTitle: undefined } }));
-  // Temporary: two trial versions of card 3 for comparing WhatsApp previews.
+  // Temporary: trial versions of card 3 for comparing WhatsApp previews.
   const card = CARDS[2];
   return [
     ...pages,
     { params: { id: 'test-a' }, props: { card, description: '', previewTitle: '' } },
     { params: { id: 'test-b' }, props: { card, description: '', previewTitle: 'רוני אליאב' } },
+    { params: { id: 'test-c' }, props: { card, description: 'מרפאה בעיסוק', previewTitle: 'רוני אליאב' } },
   ];
 }
 
