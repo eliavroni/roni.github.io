@@ -2,11 +2,9 @@
 import '../styles/global.css';
 import { SITE } from '../data/site';
 
-const { title, description = SITE.description, noindex = false, image, imageWidth = 1024, imageHeight = 1024, previewTitle } = Astro.props;
+const { title, description = SITE.description, noindex = false, image, imageWidth = 1024, imageHeight = 1024 } = Astro.props;
 const imageUrl = image ? new URL(image, Astro.site).toString() : undefined;
 const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | ${SITE.role}`;
-// previewTitle: overrides the link-preview title; '' leaves all title tags out of the HTML (the tab title is set by script).
-const ogTitle = previewTitle ?? pageTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 const personLd = {
@@ -24,14 +22,13 @@ const personLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {ogTitle && <title>{pageTitle}</title>}
-    {!ogTitle && <script is:inline define:vars={{ pageTitle }}>document.title = pageTitle;</script>}
+    <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex,nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
-    {ogTitle && <meta property="og:title" content={ogTitle} />}
+    <meta property="og:title" content={pageTitle} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:locale" content="he_IL" />
     <meta property="og:type" content="website" />

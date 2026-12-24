@@ -4,19 +4,10 @@ import { SITE } from '../../data/site';
 import { CARDS } from '../../data/cards';
 
 export function getStaticPaths() {
-  const text = 'רוני אליאב, מרפאה בעיסוק. כתבו לי בווטסאפ או במייל.';
-  const pages = CARDS.map((card) => ({ params: { id: card.id }, props: { card, description: text, previewTitle: undefined } }));
-  // Temporary: trial versions of card 3 for comparing WhatsApp previews.
-  const card = CARDS[2];
-  return [
-    ...pages,
-    { params: { id: 'test-a' }, props: { card, description: '', previewTitle: '' } },
-    { params: { id: 'test-b' }, props: { card, description: '', previewTitle: 'רוני אליאב' } },
-    { params: { id: 'test-c' }, props: { card, description: 'מרפאה בעיסוק', previewTitle: 'רוני אליאב' } },
-  ];
+  return CARDS.map((card) => ({ params: { id: card.id }, props: { card } }));
 }
 
-const { card, description, previewTitle } = Astro.props;
+const { card } = Astro.props;
 const phone = `0${SITE.whatsapp.slice(3, 5)}-${SITE.whatsapp.slice(5, 8)}-${SITE.whatsapp.slice(8)}`;
 const message = `${SITE.greeting}, ${card.topic}.\n`;
 const wa = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
@@ -24,8 +15,7 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(card.topic)}&bod
 ---
 <Base
   title="לתיאום שיחת היכרות"
-  description={description}
-  previewTitle={previewTitle}
+  description="רוני אליאב, מרפאה בעיסוק. כתבו לי בווטסאפ או במייל."
   image={`/images/cards/og-${card.id}.jpg`}
   imageWidth={1200}
   imageHeight={630}
